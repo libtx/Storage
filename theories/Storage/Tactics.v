@@ -78,21 +78,25 @@ Section tests.
   Import ListNotations.
 
   Goal forall `{Storage} k v s, get k (put k v s) = Some v.
+  Proof.
     intros.
     now storage_simpl.
   Qed.
 
   Goal forall `{Storage} k v s, Some v = get k (put k v s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
 
   Goal forall `{Storage} k s, get k (delete k s) = None.
+  Proof.
     intros.
     now storage_simpl.
   Qed.
 
   Goal forall `{Storage} k s, None = get k (delete k s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -100,6 +104,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 s v,
       k1 <> k2 ->
       get k1 (put k2 v s) = get k1 s.
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -107,6 +112,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 s v,
       k1 <> k2 ->
       get k1 s = get k1 (put k2 v s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -114,6 +120,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 s v,
       k2 <> k1 ->
       get k1 s = get k1 (put k2 v s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -121,6 +128,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 s,
       k1 <> k2 ->
       get k1 s = get k1 (delete k2 s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -128,6 +136,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 v s,
       k1 <> k2 ->
       get k1 (put k2 v s) = get k1 (delete k2 s).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -136,6 +145,7 @@ Section tests.
       k1 <> k2 ->
       k1 <> k3 ->
       get k1 (put k2 v1 s) = get k1 (delete k2 (put k3 v2 s)).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -143,6 +153,7 @@ Section tests.
   Goal forall `{Storage} k1 k2 v s,
       k1 <> k2 ->
       get k1 (put k1 v s) = get k1 (delete k2 (put k1 v s)).
+  Proof.
     intros.
     now storage_simpl.
   Qed.
@@ -173,6 +184,7 @@ Ltac storage_key_case_analysis k :=
 Section test.
   Goal forall `{Storage} `{EqDec K eq} k1 k2 v s,
       get k1 (put k2 v s) = get k1 (put k2 v s).
+  Proof.
     intros.
     storage_key_case_analysis k1.
     - reflexivity.
@@ -181,6 +193,7 @@ Section test.
 
   Goal forall `{Storage} `{EqDec K eq} k1 k2 v s,
       Some v = get k1 (put k2 v s).
+  Proof.
     intros.
     storage_key_case_analysis k1.
     - reflexivity.
